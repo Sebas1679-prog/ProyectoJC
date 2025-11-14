@@ -1,0 +1,132 @@
+.biblioteca-header-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.add-button {
+    background-color: var(--color-neon-primary);
+    color: var(--color-bg-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.add-button:hover {
+    box-shadow: 0 0 15px var(--color-neon-primary);
+    transform: translateY(-2px);
+}
+
+.search-box {
+    display: flex;
+    background-color: var(--color-bg-dark);
+    border: 1px solid #333;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-input {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    color: var(--color-text-light);
+    width: 300px;
+    outline: none;
+}
+
+.search-button {
+    background-color: var(--color-bg-secondary);
+    border: none;
+    color: var(--color-neon-secondary);
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-button:hover {
+    background-color: #2a2a2a;
+}
+
+
+.juegos-grid-container {
+    max-height: calc(100vh - 350px); 
+    overflow-y: scroll;
+    padding-right: 15px; 
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-neon-primary) transparent;
+}
+
+.juegos-grid-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.juegos-grid-container::-webkit-scrollbar-thumb {
+    background-color: var(--color-neon-primary);
+    border-radius: 10px;
+}
+
+.juegos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 30px;
+    padding: 10px 0;
+}
+
+
+.tarjeta-juego {
+    height: 300px; 
+    background-color: var(--color-bg-secondary);
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #333;
+    animation: slow-float 8s ease-in-out infinite alternate;
+}
+
+.tarjeta-juego:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.5), 0 0 5px var(--color-neon-primary);
+    z-index: 10;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+    padding: 15px 10px 10px;
+    transition: opacity 0.3s;
+}
+
+.game-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-neon-primary);
+    margin: 0;
+}
+
+.game-status {
+    font-size: 0.8rem;
+    color: var(--color-text-faded);
+}
+
+@keyframes slow-float {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-5px);
+    }
+}
